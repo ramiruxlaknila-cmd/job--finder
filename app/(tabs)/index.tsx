@@ -1,98 +1,158 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-export default function HomeScreen() {
+export default function Home() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      
+      {/* HEADER */}
+      <View style={styles.header}>
+        <Text style={styles.greeting}>Hello 👋</Text>
+        <Text style={styles.subGreeting}>Find your dream job today</Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* SEARCH BAR */}
+      <View style={styles.searchBox}>
+        <TextInput
+          placeholder="Search jobs, companies..."
+          placeholderTextColor="#9ca3af"
+          style={styles.searchInput}
+        />
+      </View>
+
+      {/* CATEGORY FILTERS */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.categories}
+      >
+        {["Remote", "Design", "IT", "Marketing", "Finance"].map(
+          (item, index) => (
+            <TouchableOpacity key={index} style={styles.chip}>
+              <Text style={styles.chipText}>{item}</Text>
+            </TouchableOpacity>
+          )
+        )}
+      </ScrollView>
+
+      {/* FEATURED SECTION */}
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Featured Jobs</Text>
+        <Text style={styles.seeAll}>See all</Text>
+      </View>
+
+      {/* JOB CARDS */}
+      <View style={styles.card}>
+        <Text style={styles.jobTitle}>Frontend Developer</Text>
+        <Text style={styles.company}>Google • Remote</Text>
+        <Text style={styles.salary}>$80k - $120k / year</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.jobTitle}>UI/UX Designer</Text>
+        <Text style={styles.company}>Apple • Hybrid</Text>
+        <Text style={styles.salary}>$70k - $110k / year</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.jobTitle}>Backend Developer</Text>
+        <Text style={styles.company}>Amazon • On-site</Text>
+        <Text style={styles.salary}>$90k - $140k / year</Text>
+      </View>
+
+    </ScrollView>
   );
 }
-
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#0f172a",
+    padding: 15,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  header: {
+    marginTop: 20,
+    marginBottom: 20,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  greeting: {
+    fontSize: 26,
+    fontWeight: "bold",
+    color: "#fff",
+  },
+
+  subGreeting: {
+    color: "#9ca3af",
+    marginTop: 5,
+  },
+
+  searchBox: {
+    backgroundColor: "#111827",
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    marginBottom: 15,
+  },
+
+  searchInput: {
+    color: "#fff",
+    padding: 12,
+  },
+
+  categories: {
+    marginBottom: 20,
+  },
+
+  chip: {
+    backgroundColor: "#1f2937",
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    borderRadius: 20,
+    marginRight: 10,
+  },
+
+  chipText: {
+    color: "#fff",
+    fontSize: 13,
+  },
+
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 10,
+    marginTop: 10,
+  },
+
+  sectionTitle: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+
+  seeAll: {
+    color: "#3b82f6",
+  },
+
+  card: {
+    backgroundColor: "#111827",
+    padding: 15,
+    borderRadius: 14,
+    marginBottom: 12,
+  },
+
+  jobTitle: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+
+  company: {
+    color: "#9ca3af",
+    marginTop: 4,
+  },
+
+  salary: {
+    color: "#10b981",
+    marginTop: 6,
+    fontWeight: "bold",
   },
 });
